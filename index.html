@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX ESPORTS | CYBER DIVISION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --neon-red: #FF003C;
+            --cyber-black: #020202;
+            --neon-blue: #00F3FF;
+        }
+
+        body {
+            background-color: var(--cyber-black);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .logo { font-family: 'Syncopate', sans-serif; }
+
+        /* Glowing Text Effect */
+        .glow-text {
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red);
+            transition: 0.3s;
+        }
+
+        .glow-blue {
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        /* 3D Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            filter: brightness(0.6);
+        }
+
+        /* Cyberpunk Button */
+        .btn-apex {
+            background: transparent;
+            border: 1px solid var(--neon-red);
+            padding: 15px 40px;
+            position: relative;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+            transition: all 0.4s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .btn-apex:hover {
+            background: var(--neon-red);
+            box-shadow: 0 0 30px var(--neon-red);
+            transform: translateY(-3px);
+        }
+
+        section { min-height: 100vh; padding: 100px 10%; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--neon-red);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="fixed top-0 w-full p-6 flex justify-between items-center z-50">
+        <div class="logo text-xl font-bold tracking-widest glow-text">APEX.IN</div>
+        <div class="space-x-8 text-sm uppercase tracking-widest">
+            <a href="#about" class="hover:text-red-500 transition">Mission</a>
+            <a href="#socials" class="hover:text-red-500 transition">Network</a>
+            <a href="https://discord.gg/sjqACuAKT" class="btn-apex py-2 px-6">DISCORD</a>
+              <a href="https://www.instagram.com/apex_esport.in?igsh=MXBvMm4xbDRhZXZxbQ==" class="btn-apex py-2 px-6">INSTAGRAM</a>
+                            <a href="https://youtube.com/@apexesports-yt?si=fIAjmB_sMSU_Vxso" class="btn-apex py-2 px-6">YOUTUBE</a>
+
+              
+        </div>
+    </nav>
+
+    <section class="flex flex-col justify-center items-start">
+        <h2 class="text-red-500 tracking-[1em] text-xs mb-4">ESTABLISHED 2024</h2>
+        <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight">
+            THE <span class="glow-text">APEX</span><br>
+            EXPERIENCE
+        </h1>
+        <p class="max-w-xl text-gray-400 mb-10 text-lg">
+            Where skill meets supremacy. Built to compete, driven to dominate
+        </p>
+        <button class="btn-apex">ENTER INITIATIVE</button>
+    </section>
+
+    <section id="about" class="flex items-center">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="glass p-10 rounded-lg">
+                <h3 class="text-3xl font-bold mb-6 glow-text italic underline">ABOUT THE ORG</h3>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    Apex Esports is a competitive esports organization driven by passion, performance, and precision. We focus on creating high-quality tournaments, supporting rising talent, and building a strong gaming community. With a futuristic vision and a commitment to fair play, Apex Esports aims to push the limits of competitive gaming and create opportunities for players to rise, compete, and make their mark on the esports scene.
+                </p>
+                <div class="mt-8 flex gap-4">
+                    <div class="border-l-2 border-cyan-400 pl-4">
+                        <span class="block text-2xl font-bold glow-blue">50+</span>
+                        <span class="text-xs uppercase text-gray-500">Tournaments</span>
+                    </div>
+                    <div class="border-l-2 border-red-500 pl-4">
+                        <span class="block text-2xl font->bold glow-text">28,500+</span
+                        <span class="text-xs uppercase text-gray-500">Members</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <p class="text-center text-xs tracking-widest text-red-800 rotate-90">SYTEM_DIAGNOSTICS: ACTIVE</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="socials" class="text-center">
+        <h2 class="text-4xl font-bold mb-16 glow-text tracking-widest">COMMAND CENTER</h2>
+        <div class="border-l-2 border-red-300 pl-4">
+                        <span class="block text-2xl font->bold glow-text">Aditya</span
+                        <span class="text-xs uppercase text-gray-500">Founder</span>
+                    </div>
+        <div class="border-l-2 border-red-300 pl-4">
+                        <span class="block text-2xl font->bold glow-text">Adarsh</span
+                        <span class="text-xs uppercase text-gray-500">CEO</span>
+                    </div>
+                    <div class="border-l-2 border-red-300 pl-4">
+                        <span class="block text-2xl font->bold glow-text">Bharat</span
+                        <span class="text-xs uppercase text-gray-500">Head Management </span>
+                    </div>
+                    <div class="border-l-2 border-red-300 pl-4">
+                        <span class="block text-2xl font->bold glow-text">Sakshi</span
+                        <span class="text-xs uppercase text-gray-500">Staff Head</span>
+                    </div>
+                                
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <a href="https://www.instagram.com/apex_esport.in?igsh=MXBvMm4xbDRhZXZxbQ==" class="glass p-8 hover:bg-red-950/20 transition-all group">
+                <div class="text-red-500 mb-4 group-hover:scale-110 transition">IG</div>
+                <h4 class="font-bold tracking-widest">INSTAGRAM</h4>
+                <p class="text-xs mt-2 text-gray-500">@apex_esport.in</p>
+            </a>
+            <a href="https://youtube.com/@apexesports-yt?si=fIAjmB_sMSU_Vxso" class="glass p-8 hover:bg-red-950/20 transition-all group">
+                <div class="text-red-500 mb-4 group-hover:scale-110 transition">YT</div>
+                <h4 class="font-bold tracking-widest">YOUTUBE</h4>
+                <p class="text-xs mt-2 text-gray-500">APEX ESPORTS YT</p>
+            </a>
+            <a href="https://discord.gg/sjqACuAKT" class="glass p-8 hover:bg-cyan-950/20 transition-all group border-blue-500">
+                <div class="text-cyan-400 mb-4 group-hover:scale-110 transition">DC</div>
+                <h4 class="font-bold tracking-widest glow-blue">DISCORD</h4>
+                <p class="text-xs mt-2 text-gray-500">COMMUNITY HUB</p>
+            </a>
+        </div>
+    </section>
+
+    <footer class="p-10 text-center text-gray-700 text-[10px] tracking-[0.5em]">
+        TERMINAL ACCESS: APEX_ESPORTS_V1.0.4
+    </footer>
+
+    <script type="module">
+        import * as THREE from 'https://cdn.skypack.dev/three@0.132.2';
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), antialias: true, alpha: true });
+        
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.setZ(30);
+
+        // Create a 3D "Apex" Crystal
+        const geometry = new THREE.IcosahedronGeometry(10, 0);
+        const material = new THREE.MeshStandardMaterial({ 
+            color: 0xFF003C, 
+            wireframe: true,
+            emissive: 0xFF003C,
+            emissiveIntensity: 0.5
+        });
+        const apexCore = new THREE.Mesh(geometry, material);
+        scene.add(apexCore);
+
+        // Lights
+        const pointLight = new THREE.PointLight(0xffffff);
+        pointLight.position.set(5, 5, 5);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
+        scene.add(pointLight, ambientLight);
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            apexCore.rotation.x += 0.005;
+            apexCore.rotation.y += 0.005;
+            apexCore.rotation.z += 0.01;
+            
+            // Subtle floating effect
+            apexCore.position.y = Math.sin(Date.now() * 0.001) * 2;
+            
+            renderer.render(scene, camera);
+        }
+
+        // Mouse interaction
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            gsap.to(apexCore.rotation, { y: x * 2, x: -y * 2, duration: 2 });
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+
+        // GSAP Scroll Animations
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from(".glass", {
+            scrollTrigger: "#about",
+            x: -100,
+            opacity: 0,
+            duration: 1.5,
+            stagger: 0.3
+        });
+    </script>
+</body>
+</html>
